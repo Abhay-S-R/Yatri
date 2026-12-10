@@ -1,0 +1,21 @@
+destination_id,field_key,source_id,verified_at,review_status,verified_by,notes
+ziro,latitude,src-osm,,needs_review,,Candidate access-point coordinate; verify
+ziro,altitude_m,src-team-desk-research,,needs_review,,Approximate; needs official source or DEM cross-check
+ziro,network_quality,src-trai-network-map,,needs_review,,Indicative only
+ziro,emergency_number,src-mha-erss,2026-12-10,approved,research-notes,National fallback 112
+ziro,best_months,src-team-desk-research,,needs_review,,Seasonal pattern; verify with state tourism
+dzukou,latitude,src-osm,,needs_review,,Candidate access-point coordinate; verify
+dzukou,altitude_m,src-team-desk-research,,needs_review,,Approximate; needs official source or DEM cross-check
+dzukou,network_quality,src-trai-network-map,,needs_review,,Indicative only
+dzukou,emergency_number,src-mha-erss,2026-12-10,approved,research-notes,National fallback 112
+dzukou,best_months,src-team-desk-research,,needs_review,,Seasonal pattern; verify with state tourism
+spiti-kaza,latitude,src-osm,,needs_review,,Candidate access-point coordinate; verify
+spiti-kaza,altitude_m,src-team-desk-research,,needs_review,,Approximate; needs official source or DEM cross-check
+spiti-kaza,network_quality,src-trai-network-map,,needs_review,,Indicative only
+spiti-kaza,emergency_number,src-mha-erss,2026-12-10,approved,research-notes,National fallback 112
+spiti-kaza,best_months,src-team-desk-research,,needs_review,,Seasonal pattern; verify with state tourism
+majuli,latitude,src-osm,,needs_review,,Candidate access-point coordinate; verify
+majuli,altitude_m,src-team-desk-research,,needs_review,,Approximate; needs official source or DEM cross-check
+majuli,network_quality,src-trai-network-map,,needs_review,,Indicative only
+majuli,emergency_number,src-mha-erss,2026-12-10,approved,research-notes,National fallback 112
+majuli,best_months,src-team-desk-research,,needs_review,,Seasonal pattern; verify with state tourism

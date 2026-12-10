@@ -1,0 +1,7 @@
+id,destination_id,kind,title,body,source_id,review_status,reviewed_at
+ziro-photo,ziro,etiquette,Ask before photographing people,"Ask permission before photographing residents, especially elders and people at home or at community spaces, and accept a no gracefully.",src-unesco-ich-ethics,needs_review,
+ziro-fields,ziro,etiquette,Stay on bunds and paths,"Paddy fields are working farmland. Walk on paths and field bunds, and don't enter fields or fish ponds without being invited.",src-team-desk-research,needs_review,
+dzukou-trail,dzukou,etiquette,Leave no trace,"Carry all rubbish back down, use only established campsites, and don't pick flowers in the valley.",src-team-desk-research,needs_review,
+dzukou-village,dzukou,community,Village land and local rules,"Trails cross village-owned land. Follow any fees, timings or rules set by the village council at the trailhead.",src-team-desk-research,needs_review,
+spiti-monastery,spiti-kaza,etiquette,Visiting monasteries,"Dress modestly, walk clockwise around stupas and prayer wheels, and ask before photographing inside prayer halls; some halls don't allow photography.",src-asi-faq,needs_review,
+majuli-satra,majuli,etiquette,At a satra,"Remove footwear before entering prayer halls, dress modestly, keep quiet during prayers, and ask before photographing rituals or monks.",src-asi-faq,needs_review,

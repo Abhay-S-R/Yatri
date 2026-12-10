@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:name=".YatriApp"
+        android:allowBackup="false"
+        android:icon="@drawable/ic_launcher"
+        android:roundIcon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Yatri">
+
+        <activity
+            android:name=".screens.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".screens.LoginActivity" android:label="@string/sign_in" />
+        <activity android:name=".screens.RegisterActivity" android:label="@string/create_account" />
+        <activity android:name=".screens.DestinationActivity" android:label="@string/destination" />
+        <activity android:name=".screens.PlanTripActivity" android:label="@string/plan_trip" />
+        <activity android:name=".screens.TripActivity" android:label="@string/trip" />
+        <activity android:name=".screens.DayEditActivity" android:label="@string/edit_day"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".screens.OfflineDownloadsActivity" android:label="@string/offline_downloads" />
+        <activity android:name=".screens.OfflineTripActivity" android:label="@string/offline_trip" />
+    </application>
+</manifest>

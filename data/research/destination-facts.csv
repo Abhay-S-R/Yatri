@@ -1,0 +1,57 @@
+destination_id,field_key,value,units_category,applicability,source_id,verified_date,verified_by,status,notes
+ziro,latitude,27.5450,WGS84,domestic_indian,src-osm,,,needs_review,Candidate access-point coordinate; verify
+ziro,longitude,93.8300,WGS84,domestic_indian,src-osm,,,needs_review,Candidate access-point coordinate; verify
+ziro,altitude_m,1600,metres (approx.),domestic_indian,src-team-desk-research,,,needs_review,Approximate; needs official source or DEM cross-check
+ziro,best_months,3|4|5|9|10|11,,domestic_indian,src-team-desk-research,,,needs_review,Seasonal pattern; verify with state tourism
+ziro,monsoon_months,6|7|8|9,,domestic_indian,src-team-desk-research,,,needs_review,
+ziro,winter_months,12|1|2,,domestic_indian,src-team-desk-research,,,needs_review,
+ziro,how_to_reach,"Fly or take a train to the Itanagar/Naharlagun area, then continue by road to Hapoli (several hours; shared taxis and private cabs run from Itanagar). Road times vary with conditions.",,domestic_indian,src-team-desk-research,,,needs_review,
+ziro,road_access_note,Hill road from Itanagar; landslides possible in monsoon. Verify locally before travel.,,domestic_indian,src-team-desk-research,,,needs_review,
+ziro,network_quality,limited,,domestic_indian,src-trai-network-map,,,needs_review,Indicative only
+ziro,network_note,"Indicative only: coverage around Hapoli town, patchy in outer villages. Check operator maps / TRAI map.",,domestic_indian,src-team-desk-research,,,needs_review,
+ziro,nearest_atm_note,ATMs reported in Hapoli town — verify locally; carry cash.,,domestic_indian,src-team-desk-research,,,needs_review,
+ziro,nearest_fuel_note,Fuel reported in Hapoli — verify locally.,,domestic_indian,src-team-desk-research,,,needs_review,
+ziro,nearest_hospital_note,District hospital reported at Hapoli — capability and contact not verified.,,domestic_indian,src-team-desk-research,,,needs_review,
+ziro,emergency_number,112,,domestic_indian,src-mha-erss,2026-12-10,research-notes,verified,National fallback 112
+dzukou,latitude,25.5600,WGS84,domestic_indian,src-osm,,,needs_review,Candidate access-point coordinate; verify
+dzukou,longitude,94.0700,WGS84,domestic_indian,src-osm,,,needs_review,Candidate access-point coordinate; verify
+dzukou,altitude_m,2450,metres (approx.),domestic_indian,src-team-desk-research,,,needs_review,Approximate; needs official source or DEM cross-check
+dzukou,best_months,3|4|10|11,,domestic_indian,src-team-desk-research,,,needs_review,Seasonal pattern; verify with state tourism
+dzukou,monsoon_months,6|7|8|9,,domestic_indian,src-team-desk-research,,,needs_review,
+dzukou,winter_months,12|1|2,,domestic_indian,src-team-desk-research,,,needs_review,
+dzukou,how_to_reach,"Reach Kohima by road from Dimapur (nearest railhead and airport), then a local vehicle to the Viswema or Zakhama trailhead, followed by a steep hike of several hours.",,domestic_indian,src-team-desk-research,,,needs_review,
+dzukou,road_access_note,Trail can be slippery and foggy in monsoon; check with local village/forest authorities before going.,,domestic_indian,src-team-desk-research,,,needs_review,
+dzukou,network_quality,none,,domestic_indian,src-trai-network-map,,,needs_review,Indicative only
+dzukou,network_note,Indicative only: expect little or no signal in the valley; some signal near trailheads. Not a guarantee either way.,,domestic_indian,src-team-desk-research,,,needs_review,
+dzukou,nearest_atm_note,ATMs in Kohima — none known at trailhead; verify locally.,,domestic_indian,src-team-desk-research,,,needs_review,
+dzukou,nearest_fuel_note,Fuel in Kohima — verify locally.,,domestic_indian,src-team-desk-research,,,needs_review,
+dzukou,nearest_hospital_note,Hospitals in Kohima — capability and contacts not verified.,,domestic_indian,src-team-desk-research,,,needs_review,
+dzukou,emergency_number,112,,domestic_indian,src-mha-erss,2026-12-10,research-notes,verified,National fallback 112
+spiti-kaza,latitude,32.2260,WGS84,domestic_indian,src-osm,,,needs_review,Candidate access-point coordinate; verify
+spiti-kaza,longitude,78.0720,WGS84,domestic_indian,src-osm,,,needs_review,Candidate access-point coordinate; verify
+spiti-kaza,altitude_m,3800,metres (approx.),domestic_indian,src-team-desk-research,,,needs_review,Approximate; needs official source or DEM cross-check
+spiti-kaza,best_months,6|7|8|9,,domestic_indian,src-team-desk-research,,,needs_review,Seasonal pattern; verify with state tourism
+spiti-kaza,monsoon_months,7|8,,domestic_indian,src-team-desk-research,,,needs_review,
+spiti-kaza,winter_months,11|12|1|2|3,,domestic_indian,src-team-desk-research,,,needs_review,
+spiti-kaza,how_to_reach,"By road from Shimla via Kinnaur (longer, generally more open) or from Manali via high passes (seasonal). Allow time to acclimatise on the way up.",,domestic_indian,src-team-desk-research,,,needs_review,
+spiti-kaza,road_access_note,High passes on the Manali side close seasonally; winter road access is restricted. Check current HP road status before travel.,,domestic_indian,src-team-desk-research,,,needs_review,
+spiti-kaza,network_quality,limited,,domestic_indian,src-trai-network-map,,,needs_review,Indicative only
+spiti-kaza,network_note,"Indicative only: some coverage in Kaza town, little in outer villages.",,domestic_indian,src-team-desk-research,,,needs_review,
+spiti-kaza,nearest_atm_note,ATM(s) reported in Kaza — may run out of cash; carry cash.,,domestic_indian,src-team-desk-research,,,needs_review,
+spiti-kaza,nearest_fuel_note,Fuel pump reported in Kaza — verify locally.,,domestic_indian,src-team-desk-research,,,needs_review,
+spiti-kaza,nearest_hospital_note,Health facility reported in Kaza — capability not verified.,,domestic_indian,src-team-desk-research,,,needs_review,
+spiti-kaza,emergency_number,112,,domestic_indian,src-mha-erss,2026-12-10,research-notes,verified,National fallback 112
+majuli,latitude,26.9500,WGS84,domestic_indian,src-osm,,,needs_review,Candidate access-point coordinate; verify
+majuli,longitude,94.1700,WGS84,domestic_indian,src-osm,,,needs_review,Candidate access-point coordinate; verify
+majuli,altitude_m,85,metres (approx.),domestic_indian,src-team-desk-research,,,needs_review,Approximate; needs official source or DEM cross-check
+majuli,best_months,10|11|12|1|2|3,,domestic_indian,src-team-desk-research,,,needs_review,Seasonal pattern; verify with state tourism
+majuli,monsoon_months,5|6|7|8|9,,domestic_indian,src-team-desk-research,,,needs_review,
+majuli,winter_months,12|1,,domestic_indian,src-team-desk-research,,,needs_review,
+majuli,how_to_reach,"Reach Jorhat (rail/air), drive to Nimati Ghat, and cross to the island by ferry. Ferry timings change with river conditions.",,domestic_indian,src-team-desk-research,,,needs_review,
+majuli,road_access_note,Ferry crossings can be suspended in floods or high water. Verify locally.,,domestic_indian,src-team-desk-research,,,needs_review,
+majuli,network_quality,unknown,,domestic_indian,src-trai-network-map,,,needs_review,Indicative only
+majuli,network_note,Not researched yet — verify locally.,,domestic_indian,src-team-desk-research,,,needs_review,
+majuli,nearest_atm_note,Unknown — verify locally; carry cash.,,domestic_indian,src-team-desk-research,,,needs_review,
+majuli,nearest_fuel_note,Unknown — verify locally.,,domestic_indian,src-team-desk-research,,,needs_review,
+majuli,nearest_hospital_note,Unknown — verify locally.,,domestic_indian,src-team-desk-research,,,needs_review,
+majuli,emergency_number,112,,domestic_indian,src-mha-erss,2026-12-10,research-notes,verified,National fallback 112

@@ -1,0 +1,53 @@
+// Single-module Android app (Java). Open this folder (app/) in Android Studio.
+plugins {
+    id 'com.android.application' version '8.7.3'
+}
+
+// Public API base URL only — never put secrets here.
+// Override with: ./gradlew assembleDebug -PyatriApiUrl=https://your-api.example.com
+def apiUrl = (project.findProperty('yatriApiUrl') ?: 'http://10.0.2.2:8000').toString()
+
+android {
+    namespace 'com.yatri.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.yatri.app'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+        buildConfigField 'String', 'API_BASE_URL', "\"${apiUrl}\""
+        buildConfigField 'int', 'MAX_TRIP_DAYS', '7'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.security:security-crypto:1.0.0'
+
+    testImplementation 'junit:junit:4.13.2'
+    // Real org.json for JVM unit tests (android.jar only ships stubs).
+    testImplementation 'org.json:json:20240303'
+}
