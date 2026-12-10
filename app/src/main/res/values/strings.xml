@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Yatri</string>
+    <string name="sign_in">Sign in</string>
+    <string name="create_account">Create account</string>
+    <string name="destination">Destination</string>
+    <string name="plan_trip">Plan a trip</string>
+    <string name="trip">Trip</string>
+    <string name="edit_day">Edit day</string>
+    <string name="offline_downloads">Offline downloads</string>
+    <string name="offline_trip">Offline trip</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_explore">Explore</string>
+    <string name="tab_trips">My trips</string>
+    <string name="tab_profile">Profile</string>
+</resources>

@@ -1,7 +1,7 @@
 # Yatri Mini-Project Architecture
 
 **Status:** Proposed architecture for the first-priority scope in [`scoped-down-features.md`](scoped-down-features.md).  
-**Target:** Android demo first, with React Native/Expo kept cross-platform.  
+**Target:** Android demo first, as a native Java Android app.  
 **Data scope:** 3–5 manually researched destinations.
 
 ## 1. Goals and boundaries
@@ -34,10 +34,10 @@ No Google/social sign-in, AI chat, SOS or trip-sharing link, live weather, expen
 
 ```mermaid
 flowchart LR
-  subgraph Mobile[React Native app - Expo + TypeScript]
+  subgraph Mobile[Native Android app - Java]
     Screens[Home, destination, planner, trip, packing]
     Client[API client - HTTPS + Bearer token]
-    Secure[SecureStore - access token]
+    Secure[EncryptedSharedPreferences - access token]
     Local[SQLite - downloaded trip snapshot]
     Screens --> Client
     Client <--> Secure
@@ -69,7 +69,7 @@ flowchart LR
 
 | Component | Responsibility | Must not do |
 |---|---|---|
-| Expo mobile app | Screens, input validation for usability, display itineraries and checklists, cache a downloaded trip, send Bearer token | Connect directly to database, contain database/service secrets, decide permit applicability, call Gemini directly |
+| Android app (Java) | Screens, input validation for usability, display itineraries and checklists, cache a downloaded trip, send Bearer token | Connect directly to database, contain database/service secrets, decide permit applicability, call Gemini directly |
 | FastAPI API | Authenticate, authorize each trip operation, return destination facts, coordinate generation, validate requests/responses, expose offline-pack endpoint | Trust a client-supplied owner ID; accept unvalidated AI output as a trip |
 | Auth service | Register/login, hash and verify passwords, issue and verify short-lived access tokens | Store plaintext passwords or put secrets/sensitive personal data in JWT claims |
 | Planner service | Load a destination record, form a bounded prompt, call one LLM adapter, parse and validate itinerary output | Generate permits, emergency numbers, official URLs, or claim estimates are verified facts |
@@ -84,7 +84,7 @@ flowchart LR
 1. The app submits email and password to `POST /auth/register` or `POST /auth/login` over HTTPS.
 2. FastAPI stores a password hash on registration, or verifies the hash on login.
 3. Login returns `{ "access_token": "...", "token_type": "bearer" }`.
-4. The app stores the token in Expo SecureStore and includes `Authorization: Bearer <token>` on protected calls.
+4. The app stores the token in EncryptedSharedPreferences (Android Keystore) and includes `Authorization: Bearer <token>` on protected calls.
 5. FastAPI validates signature and expiry, reads the user UUID from the token subject, and uses that identity for authorization.
 
 For a student build, use an established password-hashing library with Argon2id and a random server-side signing secret. Start with a short-lived access token and re-login on expiry; add refresh/revocation flows only if time permits. JWT claims are signed, not encrypted, so include only identifiers and token metadata. Never store the signing secret or database credentials in the app.
@@ -154,7 +154,7 @@ Use relational tables for ownership and checklists. Keep itinerary activities as
 - Use HTTPS outside local development.
 - Hash passwords with a standard adaptive password hashing library; never log passwords or tokens.
 - Keep JWT signing secret, database credentials, and AI key in backend environment secrets.
-- Keep tokens in SecureStore. Send tokens only in the Authorization header.
+- Keep tokens in EncryptedSharedPreferences. Send tokens only in the Authorization header.
 - Validate JWT signature, expiry, issuer/audience if configured, and accepted algorithm. Use the authenticated UUID from `sub`; do not accept an owner ID from request JSON.
 - Every trip and checklist query must constrain by both record ID and authenticated user ID.
 - The server is the only database client. If a privileged Supabase/service role is used, it may bypass RLS; enforce ownership checks in FastAPI and never expose that credential to the mobile app. Custom JWTs are not automatically Supabase Auth identities.
@@ -221,11 +221,15 @@ Suggested repository organization:
 
 ```text
 app/
-  src/screens/          # destination, planner, trip, packing
-  src/api/              # authenticated FastAPI client
-  src/auth/             # login state and SecureStore adapter
-  src/offline/          # SQLite snapshot repository
-  src/types/            # API and UI types
+  src/main/java/com/yatri/app/
+    screens/            # activities: tabs, destination, planner, trip, day edit, offline
+    api/                # authenticated FastAPI client (HttpURLConnection + org.json)
+    auth/               # session state and encrypted token store
+    offline/            # SQLite snapshot repository
+    model/              # API response/request models
+    logic/              # validators and formatting (plain Java, unit-tested)
+    ui/                 # view factory, shared page states, trip renderer
+  src/test/java/        # JVM unit tests
 backend/
   app/routers/           # auth, destinations, trips, checklist
   app/services/          # auth, planner, packing, permits

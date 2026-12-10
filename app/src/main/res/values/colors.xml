@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Forest-green / warm-neutral tokens (features.md). Adjust here, not in screens. -->
+<resources>
+    <color name="primary">#2F5D3A</color>
+    <color name="primary_dark">#244A2E</color>
+    <color name="primary_soft">#E3ECE2</color>
+    <color name="bg">#F7F3EC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="border">#E2DCD0</color>
+    <color name="text">#1F2A24</color>
+    <color name="muted">#6B6F68</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="warning">#8A5A00</color>
+    <color name="warning_soft">#FFF3D6</color>
+    <color name="danger">#B42318</color>
+    <color name="danger_soft">#FDE8E6</color>
+    <color name="info">#1E4E79</color>
+    <color name="info_soft">#E4EEF8</color>
+    <color name="success">#1F6B3A</color>
+    <color name="success_soft">#E1F2E6</color>
+</resources>

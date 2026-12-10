@@ -1,0 +1,12 @@
+id,publisher,title,url,source_type,retrieved_at,license_note,permission_note
+src-arunachal-eilp,"Dept. of IT & Communication, Govt. of Arunachal Pradesh",Arunachal Pradesh eILP portal,https://eilp.arunachal.gov.in/,official_portal,2026-12-10,Facts paraphrased; no text copied,Link out only
+src-arunachal-ilp-gazette-2026,Govt. of Arunachal Pradesh (Extraordinary Gazette),Inner Line Permit Guidelines 2026,https://printing.arunachal.gov.in/uploads/pdf/69fd9724679ee_1778226980.pdf,gazette,2026-12-10,Government notification; paraphrased,Link out only
+src-nagaland-ilp-faq,Govt. of Nagaland,Nagaland ILP portal FAQ,https://ilp.nagaland.gov.in/index.php/faq,official_portal,2026-12-10,Facts paraphrased; no text copied,Link out only
+src-nagaland-ilp-portal,Govt. of Nagaland,Nagaland ILP portal,https://ilp.nagaland.gov.in/,official_portal,2026-12-10,Facts paraphrased,Link out only
+src-mha-erss,Ministry of Home Affairs,Emergency Response Support System (ERSS-112),https://www.mha.gov.in/emergency-response-support-system-erss,ministry,2026-12-10,Fact (number) only,
+src-mha-pap-faq,Ministry of Home Affairs,FAQs on Protected Area Permit / Restricted Area Permit,https://www.mha.gov.in/sites/default/files/FAQs-onPAPandRAP.pdf,ministry,2026-12-10,Paraphrased,Link out only
+src-trai-network-map,TRAI,Network Anubhav / MySpeed network map,https://anubhav.trai.gov.in/citizen/my-speed/network-map,regulator_map,2026-12-10,Indicative crowd-sourced map; not republished,Link out only
+src-osm,OpenStreetMap contributors,OpenStreetMap (ODbL),https://www.openstreetmap.org/copyright,open_map_data,2026-12-10,ODbL — attribution required: © OpenStreetMap contributors,Coordinates are candidates; verify
+src-asi-faq,Archaeological Survey of India,ASI FAQ — conduct at protected monuments,https://asi.nic.in/hq/faq/,heritage_authority,2026-12-10,General conduct guidance paraphrased,
+src-unesco-ich-ethics,UNESCO,Ethical Principles for Safeguarding Intangible Cultural Heritage,https://ich.unesco.org/en/sustainable-development-and-ich-00866,international_body,2026-12-10,Principles paraphrased,
+src-team-desk-research,Yatri team,Desk research — pending second-reviewer verification,https://github.com/Abhay-S-R/Yatri/blob/main/data/research/review-log.md,team_note,2026-12-10,Original wording,Values must be verified against an official source before demo
