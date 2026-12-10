@@ -255,7 +255,7 @@ public class MainActivity extends BaseActivity {
                 + "estimates. Supported traveller type: domestic Indian tourists.", Ui.Text.SMALL), 4);
         Ui.add(about, Ui.text(this, "Emergency (India): 112", Ui.Text.SMALL), 0);
         Ui.add(content, about);
-        Ui.add(content, Ui.text(this, "API: " + BuildConfig.API_BASE_URL, Ui.Text.SMALL), 4);
+        Ui.add(content, Ui.text(this, "API: " + com.yatri.app.YatriApp.get().apiBaseUrl(), Ui.Text.SMALL), 4);
         Ui.add(content, Ui.text(this, "Signing out also removes downloaded trips from this device.",
                 Ui.Text.SMALL));
     }

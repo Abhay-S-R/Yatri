@@ -11,15 +11,16 @@ from app.db.seed import SeedError, load_seed
 
 
 def test_seed_is_idempotent(db):
-    load_seed(db, get_settings().seed_dir)
-    load_seed(db, get_settings().seed_dir)
-    assert db.scalar(select(func.count()).select_from(Destination)) == 4
-    assert db.scalar(select(func.count()).select_from(PermitRule)) == 5
+    first = load_seed(db, get_settings().seed_dir)
+    second = load_seed(db, get_settings().seed_dir)
+    assert first == second
+    assert db.scalar(select(func.count()).select_from(Destination)) == first["destinations"]
+    assert db.scalar(select(func.count()).select_from(PermitRule)) == first["permit_rules"]
 
 
-def test_seed_has_3_to_5_destinations(db):
+def test_seed_has_at_least_10_destinations(db):
     n = db.scalar(select(func.count()).select_from(Destination))
-    assert 3 <= n <= 5
+    assert n >= 10
 
 
 def _copy_seed(tmp_path):
@@ -29,13 +30,14 @@ def _copy_seed(tmp_path):
 
 
 def test_seed_fails_on_missing_source(db, tmp_path):
+    before = db.scalar(select(func.count()).select_from(PermitRule))
     seed = _copy_seed(tmp_path)
     p = seed / "permit_rules.csv"
     p.write_text(p.read_text().replace("src-arunachal-eilp", "src-does-not-exist", 1))
     with pytest.raises(SeedError, match="unknown source"):
         load_seed(db, seed)
     # transaction rolled back: data still intact
-    assert db.scalar(select(func.count()).select_from(PermitRule)) == 5
+    assert db.scalar(select(func.count()).select_from(PermitRule)) == before
 
 
 def test_seed_fails_on_bad_status(db, tmp_path):

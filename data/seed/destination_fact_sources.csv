@@ -19,3 +19,43 @@ majuli,altitude_m,src-team-desk-research,,needs_review,,Approximate; needs offic
 majuli,network_quality,src-trai-network-map,,needs_review,,Indicative only
 majuli,emergency_number,src-mha-erss,2026-12-10,approved,research-notes,National fallback 112
 majuli,best_months,src-team-desk-research,,needs_review,,Seasonal pattern; verify with state tourism
+tawang,latitude,src-osm,,needs_review,,Candidate coordinate from Nominatim; verify
+tawang,altitude_m,src-open-meteo-elevation,,needs_review,,Copernicus DEM 90 m sample; verify
+tawang,network_quality,src-trai-network-map,,needs_review,,Indicative only
+tawang,emergency_number,src-mha-erss,2026-12-10,approved,research-notes,National fallback 112
+tawang,best_months,src-open-meteo-climate,,needs_review,,Derived from 2020–2024 Open-Meteo normals
+mechuka,latitude,src-osm,,needs_review,,Candidate coordinate from Nominatim; verify
+mechuka,altitude_m,src-open-meteo-elevation,,needs_review,,Copernicus DEM 90 m sample; verify
+mechuka,network_quality,src-trai-network-map,,needs_review,,Indicative only
+mechuka,emergency_number,src-mha-erss,2026-12-10,approved,research-notes,National fallback 112
+mechuka,best_months,src-open-meteo-climate,,needs_review,,Derived from 2020–2024 Open-Meteo normals
+champhai,latitude,src-osm,,needs_review,,Candidate coordinate from Nominatim; verify
+champhai,altitude_m,src-open-meteo-elevation,,needs_review,,Copernicus DEM 90 m sample; verify
+champhai,network_quality,src-trai-network-map,,needs_review,,Indicative only
+champhai,emergency_number,src-mha-erss,2026-12-10,approved,research-notes,National fallback 112
+champhai,best_months,src-open-meteo-climate,,needs_review,,Derived from 2020–2024 Open-Meteo normals
+ukhrul,latitude,src-osm,,needs_review,,Candidate coordinate from Nominatim; verify
+ukhrul,altitude_m,src-open-meteo-elevation,,needs_review,,Copernicus DEM 90 m sample; verify
+ukhrul,network_quality,src-trai-network-map,,needs_review,,Indicative only
+ukhrul,emergency_number,src-mha-erss,2026-12-10,approved,research-notes,National fallback 112
+ukhrul,best_months,src-open-meteo-climate,,needs_review,,Derived from 2020–2024 Open-Meteo normals
+agatti,latitude,src-osm,,needs_review,,Candidate coordinate from Nominatim; verify
+agatti,altitude_m,src-open-meteo-elevation,,needs_review,,Copernicus DEM 90 m sample; verify
+agatti,network_quality,src-trai-network-map,,needs_review,,Indicative only
+agatti,emergency_number,src-mha-erss,2026-12-10,approved,research-notes,National fallback 112
+agatti,best_months,src-open-meteo-climate,,needs_review,,Derived from 2020–2024 Open-Meteo normals
+gurez,latitude,src-osm,,needs_review,,Candidate coordinate from Nominatim; verify
+gurez,altitude_m,src-open-meteo-elevation,,needs_review,,Copernicus DEM 90 m sample; verify
+gurez,network_quality,src-trai-network-map,,needs_review,,Indicative only
+gurez,emergency_number,src-mha-erss,2026-12-10,approved,research-notes,National fallback 112
+gurez,best_months,src-open-meteo-climate,,needs_review,,Derived from 2020–2024 Open-Meteo normals
+chitkul,latitude,src-osm,,needs_review,,Candidate coordinate from Nominatim; verify
+chitkul,altitude_m,src-open-meteo-elevation,,needs_review,,Copernicus DEM 90 m sample; verify
+chitkul,network_quality,src-trai-network-map,,needs_review,,Indicative only
+chitkul,emergency_number,src-mha-erss,2026-12-10,approved,research-notes,National fallback 112
+chitkul,best_months,src-open-meteo-climate,,needs_review,,Derived from 2020–2024 Open-Meteo normals
+munsiyari,latitude,src-osm,,needs_review,,Candidate coordinate from Nominatim; verify
+munsiyari,altitude_m,src-open-meteo-elevation,,needs_review,,Copernicus DEM 90 m sample; verify
+munsiyari,network_quality,src-trai-network-map,,needs_review,,Indicative only
+munsiyari,emergency_number,src-mha-erss,2026-12-10,approved,research-notes,National fallback 112
+munsiyari,best_months,src-open-meteo-climate,,needs_review,,Derived from 2020–2024 Open-Meteo normals

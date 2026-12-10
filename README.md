@@ -2,7 +2,7 @@
 
 A mini-project that implements the six P0 features in [`scoped-down-features.md`](scoped-down-features.md), following [`architecture.md`](architecture.md) and the [implementation plan](docs/superpowers/plans/2026-12-10-yatri-implementation-plan.md).
 
-A domestic traveller can sign in, browse 4 researched destinations with source-backed permit guidance, generate a short AI itinerary, edit it, use rule-based packing and permit checklists, and download the trip for offline, read-only use.
+A domestic traveller can sign in, browse 12 researched remote destinations with source-backed permit guidance, generate a short AI itinerary, edit it, use rule-based packing and permit checklists, and download the trip for offline, read-only use.
 
 ```
 app/        Native Android app (Java 17, Android SDK 35, Material Components)
@@ -54,7 +54,7 @@ Or put `yatriApiUrl=http://192.168.1.20:8000` in `~/.gradle/gradle.properties`. 
 
 | Where | Command | What it covers |
 |---|---|---|
-| backend | `uv run pytest` | 103 tests: auth/JWT, ownership isolation, seed import, permit resolution, packing rules, planner validation/retry, trips, editing, checklist, offline pack, end-to-end flow |
+| backend | `uv run pytest` | 107 tests: auth/JWT, ownership isolation, seed import, enrichment helpers, permit resolution, packing rules, planner validation/retry, trips, editing, checklist, offline pack, end-to-end flow |
 | backend | `uv run ruff check . && uv run ruff format --check .` | Lint + format |
 | app | `./gradlew assembleDebug` | Compiles the Android app |
 | app | `./gradlew testDebugUnitTest` | 33 JVM tests: API client against a local HTTP server (errors, 401 handling, bearer token), model parsing (including JSON `null`), offline pack validation and split/join, plan form validation, day editing, formatting |
@@ -96,7 +96,7 @@ All under `/api/v1`. Errors always look like `{"error": {"code", "message"}}`.
 
 ## Data status (read before demoing)
 
-The seed covers **Ziro Valley, Dzükou Valley, Kaza (Spiti) and Majuli**. The two ILP rules and the 112 emergency number come from the official sources cited in `research_notes/`. Coordinates, altitude, seasons, services and culture cards are desk-research values marked `needs_review`, and the team still has to verify them. The sign-off checklist is in [data/research/review-log.md](data/research/review-log.md).
+The seed covers **12 remote destinations**: Ziro Valley, Dzükou Valley, Kaza (Spiti), Majuli, Tawang, Mechuka, Champhai, Ukhrul, Agatti Island, Gurez Valley, Chitkul, and Munsiyari. ILP/entry permit rules and the 112 emergency number come from the official sources cited in `research_notes/` and `data/seed/sources.csv`. Coordinates, altitude, seasons, services and culture cards are OSM/Open-Meteo/desk-research values marked `needs_review`, and the team still has to verify them. The sign-off checklist is in [data/research/review-log.md](data/research/review-log.md).
 
 ## Docs
 

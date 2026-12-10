@@ -2,7 +2,8 @@ def test_list_public(client):
     r = client.get("/api/v1/destinations")
     assert r.status_code == 200
     ids = {d["id"] for d in r.json()}
-    assert ids == {"ziro", "dzukou", "spiti-kaza", "majuli"}
+    assert {"ziro", "dzukou", "spiti-kaza", "majuli"}.issubset(ids)
+    assert len(ids) >= 10
 
 
 def test_detail_includes_provenance(client):
@@ -19,7 +20,7 @@ def test_detail_includes_provenance(client):
 
 
 def test_unresearched_permit_is_never_not_required(client):
-    for dest_id in ("majuli", "spiti-kaza"):
+    for dest_id in ("majuli", "spiti-kaza", "gurez", "chitkul", "munsiyari"):
         d = client.get(f"/api/v1/destinations/{dest_id}").json()
         assert d["permit"]["status"] in ("unknown", "needs_confirmation")
         assert "not" not in d["permit"]["status"]
@@ -27,6 +28,13 @@ def test_unresearched_permit_is_never_not_required(client):
             "verify" in d["permit"]["explanation"].lower()
             or "check" in d["permit"]["explanation"].lower()
         )
+
+
+def test_added_permit_required_destinations(client):
+    for dest_id in ("tawang", "mechuka", "champhai", "ukhrul", "agatti"):
+        d = client.get(f"/api/v1/destinations/{dest_id}").json()
+        assert d["permit"]["status"] == "required"
+        assert d["permit"]["official_url"].startswith("https://")
 
 
 def test_unknown_destination(client):
