@@ -5,6 +5,11 @@ import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
+
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.yatri.app.BuildConfig;
@@ -29,8 +34,16 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        LinearLayout root = Ui.column(this);
-        root.addView(buildScroll(), new LinearLayout.LayoutParams(
+        LinearLayout root = buildChrome("Yatri", false);
+        ScrollView s = buildScroll();
+        s.setClipToPadding(false);
+        ViewCompat.setOnApplyWindowInsetsListener(s, (v, windowInsets) -> {
+            Insets bars = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(bars.left, 0, bars.right, 0);
+            return windowInsets;
+        });
+        root.addView(s, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         nav = new BottomNavigationView(this);
         nav.inflateMenu(R.menu.bottom_nav);
@@ -44,6 +57,12 @@ public class MainActivity extends BaseActivity {
             currentTab = item.getItemId();
             renderTab();
             return true;
+        });
+        ViewCompat.setOnApplyWindowInsetsListener(nav, (v, windowInsets) -> {
+            Insets bars = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(bars.left, 0, bars.right, bars.bottom);
+            return WindowInsetsCompat.CONSUMED;
         });
         root.addView(nav, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));

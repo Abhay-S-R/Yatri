@@ -5,13 +5,22 @@ import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.os.Bundle;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
+
+import com.google.android.material.appbar.MaterialToolbar;
 
 import com.yatri.app.R;
 import com.yatri.app.YatriApp;
@@ -35,6 +44,49 @@ public abstract class BaseActivity extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        WindowInsetsControllerCompat controller =
+                WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        controller.setAppearanceLightStatusBars(false);
+        controller.setAppearanceLightNavigationBars(true);
+    }
+
+    /** Builds the top status-bar scrim and MaterialToolbar, and wires it as the SupportActionBar. */
+    protected LinearLayout buildChrome(String title, boolean showBack) {
+        LinearLayout root = Ui.column(this);
+        root.setBackgroundColor(Ui.color(this, R.color.bg));
+
+        LinearLayout header = Ui.column(this);
+        header.setBackgroundColor(Ui.color(this, R.color.primary_dark));
+
+        MaterialToolbar toolbar = new MaterialToolbar(this);
+        toolbar.setBackgroundColor(Ui.color(this, R.color.primary));
+        toolbar.setTitleTextColor(Ui.color(this, R.color.on_primary));
+        toolbar.setNavigationIconTint(Ui.color(this, R.color.on_primary));
+        TypedValue tv = new TypedValue();
+        int actionBarH = getTheme().resolveAttribute(android.R.attr.actionBarSize, tv, true)
+                ? TypedValue.complexToDimensionPixelSize(tv.data, getResources().getDisplayMetrics())
+                : Ui.dp(this, 56);
+        toolbar.setMinimumHeight(actionBarH);
+        header.addView(toolbar, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, actionBarH));
+
+        ViewCompat.setOnApplyWindowInsetsListener(header, (v, windowInsets) -> {
+            Insets bars = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(bars.left, bars.top, bars.right, 0);
+            return windowInsets;
+        });
+
+        root.addView(header, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        setSupportActionBar(toolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle(title);
+            getSupportActionBar().setDisplayHomeAsUpEnabled(showBack);
+        }
+        return root;
     }
 
     /** Builds the scrolling page container. Subclasses either set it as the content view
@@ -51,11 +103,19 @@ public abstract class BaseActivity extends AppCompatActivity {
     }
 
     protected void setupPage(String title, boolean showBack) {
-        setContentView(buildScroll());
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setTitle(title);
-            getSupportActionBar().setDisplayHomeAsUpEnabled(showBack);
-        }
+        LinearLayout root = buildChrome(title, showBack);
+        ScrollView s = buildScroll();
+        s.setClipToPadding(false);
+        ViewCompat.setOnApplyWindowInsetsListener(s, (v, windowInsets) -> {
+            Insets bars = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            Insets ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime());
+            v.setPadding(bars.left, 0, bars.right, Math.max(bars.bottom, ime.bottom));
+            return windowInsets;
+        });
+        root.addView(s, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        setContentView(root);
     }
 
     @Override

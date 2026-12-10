@@ -171,7 +171,7 @@ public class ApiClient {
         try {
             conn = (HttpURLConnection) new URL(baseUrl + path).openConnection();
             setMethod(conn, method);
-            conn.setConnectTimeout(timeoutMs);
+            conn.setConnectTimeout(Math.min(timeoutMs, 10_000));
             conn.setReadTimeout(timeoutMs);
             conn.setRequestProperty("Accept", "application/json");
             if (token != null) conn.setRequestProperty("Authorization", "Bearer " + token);
