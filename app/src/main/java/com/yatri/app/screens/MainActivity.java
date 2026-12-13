@@ -2,16 +2,22 @@ package com.yatri.app.screens;
 
 import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.TextView;
 
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.button.MaterialButton;
 import com.yatri.app.BuildConfig;
 import com.yatri.app.R;
 import com.yatri.app.api.ApiException;
@@ -99,30 +105,106 @@ public class MainActivity extends BaseActivity {
 
     private void renderHome() {
         newPage();
-        Ui.add(content, Ui.text(this, "Plan offbeat. Travel prepared.", Ui.Text.TITLE), 6);
-        Ui.add(content, Ui.text(this, "Itineraries for remote places, with verified permit guidance, "
-                + "a packing list built from real conditions, and an offline copy for when the "
-                + "signal drops.", Ui.Text.BODY));
         boolean offlineNow = isOffline();
-        Ui.add(content, Ui.button(this, "Explore destinations", Ui.Variant.PRIMARY,
-                v -> selectTab(R.id.nav_explore)));
-        Ui.add(content, Ui.button(this, session().isSignedIn() ? "Plan a new trip"
-                : "Sign in to plan & save trips", Ui.Variant.SECONDARY, v -> openPlan()));
+        LinearLayout hero = Ui.column(this);
+        int pad = Ui.dp(this, 22);
+        hero.setPadding(pad, pad, pad, pad);
+        GradientDrawable heroBg = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                new int[]{Ui.color(this, R.color.primary), Ui.color(this, R.color.primary_dark)});
+        heroBg.setCornerRadius(Ui.dp(this, 22));
+        hero.setBackground(heroBg);
+
+        TextView eyebrow = Ui.text(this, "THE ROAD LESS TRAVELLED", Ui.Text.LABEL);
+        eyebrow.setTextColor(Ui.color(this, R.color.primary_soft));
+        Ui.add(hero, eyebrow, 12);
+        TextView headline = Ui.text(this, "Find your quiet corner of India.", Ui.Text.TITLE);
+        headline.setTextSize(30);
+        headline.setTextColor(Ui.color(this, R.color.on_primary));
+        Ui.add(hero, headline, 8);
+        TextView intro = Ui.text(this, "Thoughtful trips to offbeat places, with permit guidance, "
+                + "a practical packing list and an offline copy for the journey.", Ui.Text.BODY);
+        intro.setTextColor(Ui.color(this, R.color.on_primary));
+        Ui.add(hero, intro, 18);
+        MaterialButton plan = new MaterialButton(this);
+        plan.setText(session().isSignedIn() ? "Plan your trip" : "Sign in to plan a trip");
+        plan.setAllCaps(false);
+        plan.setTextSize(15);
+        plan.setTypeface(plan.getTypeface(), android.graphics.Typeface.BOLD);
+        plan.setTextColor(Ui.color(this, R.color.primary_dark));
+        plan.setMinHeight(Ui.dp(this, Ui.MIN_TOUCH_DP));
+        plan.setPadding(Ui.dp(this, 18), 0, Ui.dp(this, 18), 0);
+        plan.setCornerRadius(Ui.dp(this, 12));
+        plan.setBackgroundTintList(ColorStateList.valueOf(Ui.color(this, R.color.surface)));
+        plan.setInsetTop(0);
+        plan.setInsetBottom(0);
+        plan.setOnClickListener(v -> openPlan());
+        plan.setContentDescription("Plan a trip with Yatri");
+        Ui.add(hero, plan, 0);
+        Ui.add(content, hero, 24);
+        if (offlineNow) {
+            Ui.add(content, Ui.banner(this, Ui.Tone.WARNING, "You're offline",
+                    "Any trips saved on this device are available below."), 20);
+        }
+
+        Ui.add(content, Ui.text(this, "A little more prepared", Ui.Text.HEADING), 4);
+        Ui.add(content, Ui.text(this, "Everything you need to travel thoughtfully.", Ui.Text.SMALL), 12);
+        LinearLayout actions = Ui.row(this);
+        actions.setGravity(Gravity.TOP);
+        View discover = homeActionCard("Discover", "Researched places and permit notes",
+                "Explore destinations", () -> selectTab(R.id.nav_explore));
+        View prepare = homeActionCard("Get ready", "Plan a trip and build your checklist",
+                "Start planning", this::openPlan);
+        LinearLayout.LayoutParams actionLp = new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        actionLp.setMarginEnd(Ui.dp(this, 8));
+        actions.addView(discover, actionLp);
+        LinearLayout.LayoutParams prepareLp = new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        prepareLp.setMarginStart(Ui.dp(this, 8));
+        actions.addView(prepare, prepareLp);
+        Ui.add(content, actions, 20);
+
+        Ui.add(content, Ui.text(this, "Travel at your own pace", Ui.Text.HEADING), 8);
+        LinearLayout note = Ui.card(this);
+        TextView noteTitle = Ui.text(this, "Built for the moments beyond signal", Ui.Text.BODY);
+        noteTitle.setTypeface(noteTitle.getTypeface(), android.graphics.Typeface.BOLD);
+        Ui.add(note, noteTitle, 4);
+        Ui.add(note, Ui.text(this, "Save your trip on this device, then keep your itinerary and "
+                + "guidance close when the network fades.", Ui.Text.SMALL), 0);
+        Ui.add(content, note, 18);
+
         async(() -> offline().list(), snaps -> {
-            if (offlineNow) {
-                content.addView(Ui.banner(this, Ui.Tone.WARNING, "You're offline",
-                        snaps.isEmpty() ? "No trips downloaded on this device."
-                                : "Your downloaded trips are available below."), 2);
-            }
             if (snaps.isEmpty()) return;
             LinearLayout card = Ui.card(this);
-            Ui.add(card, Ui.text(this, "Available offline", Ui.Text.HEADING), 4);
+            Ui.add(card, Ui.text(this, "Your offline trips", Ui.Text.HEADING), 4);
+            Ui.add(card, Ui.text(this, "Ready whenever you are.", Ui.Text.SMALL), 8);
             for (SnapshotMeta s : snaps) {
                 Ui.add(card, Ui.button(this, s.destinationName + " · " + Format.date(s.startDate),
                         Ui.Variant.GHOST, v -> OfflineTripActivity.open(this, s.tripId)), 0);
             }
             Ui.add(content, card);
         }, err -> { /* local read failure: nothing to show */ });
+    }
+
+    private View homeActionCard(String title, String description, String action, Runnable onClick) {
+        LinearLayout card = Ui.card(this);
+        card.setMinimumHeight(Ui.dp(this, 154));
+        TextView heading = Ui.text(this, title, Ui.Text.HEADING);
+        Ui.add(card, heading, 6);
+        Ui.add(card, Ui.text(this, description, Ui.Text.SMALL), 12);
+        TextView link = Ui.text(this, action, Ui.Text.LABEL);
+        link.setTextColor(Ui.color(this, R.color.primary));
+        Ui.add(card, link, 0);
+        card.setClickable(true);
+        card.setFocusable(true);
+        card.setClipToOutline(true);
+        TypedValue ripple = new TypedValue();
+        if (getTheme().resolveAttribute(android.R.attr.selectableItemBackground, ripple, true)) {
+            card.setForeground(getDrawable(ripple.resourceId));
+        }
+        card.setContentDescription(title + ". " + description + ". " + action);
+        card.setOnClickListener(v -> onClick.run());
+        return card;
     }
 
     // ---- Explore -------------------------------------------------------------------
